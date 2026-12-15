@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Anthonia Akouete | Operations & Customer Support",
+  title: "Anthonia Akouete | Operations Specialist",
   description:
-    "Portfolio of Anthonia Akouete, a bilingual operations and customer support assistant based in Lagos, Nigeria.",
+    "Portfolio of Anthonia Akouete, a bilingual operations, customer support, and administration professional based in Lagos, Nigeria.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
