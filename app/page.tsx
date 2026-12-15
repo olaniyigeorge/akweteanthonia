@@ -1,29 +1,42 @@
-import SiteNav from "./components/site-nav";
-import SiteFooter from "./components/site-footer";
-import AboutSection from "./components/sections/about";
-import Approach from "./components/sections/approach";
-import Capabilities from "./components/sections/capabilities";
-import ContactSection from "./components/sections/contact";
-import Experience from "./components/sections/experience";
-import FocusStrip from "./components/sections/focus-strip";
-import HeroSection from "./components/sections/hero";
-import ProofStrip from "./components/sections/proof-strip";
-import SelectedWork from "./components/sections/selected-work";
+const expertise = [
+  ["01", "Operations & coordination", "Workflow management · Project coordination · Vendor and team liaison · Process improvement"],
+  ["02", "Customer experience", "Multichannel support · Complaint resolution · Customer retention · Escalation management"],
+  ["03", "Executive & admin support", "Calendar and scheduling · Documentation · Meeting coordination · Team onboarding"],
+  ["04", "Systems & automation", "CRM administration · Trello · Workflow automation · SOP development"],
+];
+
+const projects = [
+  { title: "Customer support", text: "Managed customer enquiries, troubleshot service issues, coordinated technical escalations, and followed each case through to resolution using Chatwoot.", kind: "chat" },
+  { title: "Billing & account administration", text: "Tracked invoices and balances, verified payments, resolved billing discrepancies, and coordinated service suspensions and restorations in UISP.", kind: "billing" },
+  { title: "Installation and operation coordination", text: "Coordinated onboarding, signal testing, quotations, and installation schedules while keeping customers and technicians aligned.", kind: "board" },
+  { title: "Vendor and stakeholder coordination", text: "Managed supplier correspondence and payment follow-ups while coordinating work across finance, technical, sales, and management teams.", kind: "mail" },
+  { title: "Team onboarding", text: "Supported new team members with clear onboarding processes, service procedures, and the tools they need to contribute with confidence.", kind: "docs" },
+  { title: "Trello workspace setup", text: "Organized shared workspaces to streamline task management, improve collaboration, and give teams a clearer view of ongoing activities.", kind: "kanban" },
+  { title: "Meeting agenda", text: "Prepared structured agendas that support effective time management, team collaboration, and productive decision-making.", kind: "agenda" },
+  { title: "Social media management", text: "Coordinated content calendars, captions, creative assets, and post scheduling across digital platforms.", kind: "calendar" },
+  { title: "Standard operating procedures", text: "Developed customer communication templates, internal process guides, and standard operating procedures using Wiki.js.", kind: "wiki" },
+  { title: "Workflow automation", text: "Connected Chatwoot and Trello with Pabbly Connect so conversations tagged “Create Ticket” automatically generate follow-up cards.", kind: "automation" },
+];
+
+const tools = ["Microsoft 365", "Google Workspace", "Slack", "Canva", "Pabbly Connect", "Zoom", "Notion", "Trello", "UISP", "Chatwoot", "Wiki.js", "CRM systems"];
+
+function Mockup({ kind }: { kind: string }) {
+  if (kind === "calendar") return <div className="mock-calendar"><div className="mock-top">CONTENT CALENDAR <span>December · 2026</span></div><div className="calendar-grid">{Array.from({ length: 21 }, (_, i) => <i key={i}>{i + 1}{i % 4 === 0 && <b>Post scheduled</b>}</i>)}</div></div>;
+  if (kind === "agenda") return <div className="mock-agenda"><h3>TEAM MEETING AGENDA</h3><p>MEETING DETAILS　 17/07/25　 ·　 Operations &amp; Team Coordination</p><p>FACILITATOR　 Team Lead　　　 TIMEKEEPER　 Assistant</p><h4>AGENDA / DISCUSSION</h4>{["Opening remarks and meeting objectives", "Previous meeting action items", "Customer support operations and processes", "Team capacity and specialized roles", "Next steps and action owners"].map((x, i) => <div key={x}>{i + 1}　{x}<span>{8 + i}:00 AM</span></div>)}</div>;
+  return <div className={`mock-ui mock-${kind}`}><div className="mock-sidebar"><b>✦ AFRIETA</b>{["Overview", "Customers", "Conversations", "Billing", "Installations", "Team", "Reports", "Settings"].map(x => <span key={x}>{x}</span>)}</div><div className="mock-main"><div className="mock-top">{kind === "kanban" ? "Afrieta Internet　 /　 Workspace board" : kind === "automation" ? "Workflow automation" : kind === "wiki" || kind === "docs" ? "Wiki.js　 /　 Team knowledge base" : kind === "billing" ? "UISP　 /　 Account details" : "Conversations　 /　 Customer support"}<span>⌕　　◉　　AA</span></div><div className="mock-content">{kind === "kanban" || kind === "board" ? <div className="mock-columns">{["Signal check", "Quotation sent", "Payment pending", "Scheduled", "Completed"].map((x, i) => <section key={x}><b>{x}</b>{["Sarah Lewis", "Daniel Khan", "Aisha Patel"].slice(0, i === 1 ? 2 : 3).map((n, j) => <article key={n}>{n}<small>{["Signal test · Eden Park", "Customer follow-up", "Installation booking"][j]}</small></article>)}</section>)}</div> : kind === "automation" ? <div className="flow-nodes"><i>Chatwoot<br/><small>New conversation</small></i><b>→</b><i>Filter tag<br/><small>Create Ticket</small></i><b>→</b><i>Pabbly Connect<br/><small>Run workflow</small></i><b>→</b><i>Trello<br/><small>Create card</small></i></div> : <><div className="mock-stats"><i>Open cases<strong>24</strong></i><i>Due today<strong>08</strong></i><i>Resolved<strong>92%</strong></i></div><div className="mock-table"><b>Recent activity</b>{["Sarah Lewis　 Account enquiry　　Open", "James Mokoena　 Payment follow-up　 In progress", "Thandi Peters　 Installation booking　 Scheduled", "Daniel Khan　 Technical issue　 Resolved"].map(x => <div key={x}>{x}</div>)}</div></>}</div></div></div>;
+}
 
 export default function Home() {
-  return (
-    <main className="site-theme">
-      <SiteNav />
-      <HeroSection />
-      <FocusStrip />
-      <SelectedWork />
-      <ProofStrip />
-      <AboutSection />
-      <Capabilities />
-      <Experience />
-      <Approach />
-      <ContactSection />
-      <SiteFooter />
-    </main>
-  );
+  return <main id="top">
+    <section className="hero-frame"><div className="hero-copy"><div className="monogram">A<span>✳</span></div><h1>ANTHONIA AKOUETE</h1><p className="role">OPERATIONS SPECIALIST</p><p className="hero-skills">EXECUTIVE ASSISTANT | ADMINISTRATION |<br/> CUSTOMER EXPERIENCE</p><a className="resume-button" href="mailto:akwetekayi@gmail.com?subject=Please%20share%20your%20resume">VIEW MY RESUME</a></div><div className="hero-photo"><img src="/hero-anthonia.png" alt="Anthonia Akouete, operations specialist"/><span>OPERATIONS · CUSTOMER EXPERIENCE</span></div></section>
+    <section className="about-frame" id="about"><h2>ABOUT ME</h2><p>Behind every smooth operation and positive customer experience is someone making sure the details don’t fall through the cracks. I take pride in being that person.<br/>As a bilingual Customer Support and Operations Professional with over 9 years of professional experience, including 5 years in customer support and operations, I bring structure, clarity, and efficiency to fast-paced business environments. From managing customer relationships and coordinating daily operations to streamlining workflows, documenting processes, and supporting creative marketing initiatives, I enjoy turning everyday challenges into practical solutions.<br/>I’m passionate about combining people-focused service with technology, creativity, and automation to simplify processes, improve productivity, and enhance customer experiences. Proactive, adaptable, and solutions-driven, I take ownership of my work and continuously seek opportunities to make operations smoother, teams more effective, and businesses better equipped for growth.</p></section>
+    <section className="expertise-frame"><h2>CORE EXPERTISE</h2><div className="expertise-grid">{expertise.map(([n,t,d])=><article key={n}><small>{n}</small><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+    <section className="work-list" id="work">{projects.map((p,i)=><article className={`project project-${i%2}`} key={p.title}><div className="project-copy"><span className="project-index">0{i+1} / SELECTED WORK</span><h2>{p.title}</h2><p>{p.text}</p>{p.kind==="agenda"&&<a className="project-link" href="mailto:akwetekayi@gmail.com?subject=Meeting%20agenda">View agenda ↗</a>}</div><div className="project-visual"><Mockup kind={p.kind}/></div></article>)}</section>
+    <section className="design-frame"><div><span className="project-index">CREATIVE SUPPORT</span><h2>GRAPHIC DESIGNS</h2><p>Created visually engaging social media graphics, promotional flyers, and digital marketing materials using Canva. Campaign visuals for internet packages, seasonal promotions, and customer awareness initiatives.</p><a className="resume-button dark-button" href="mailto:akwetekayi@gmail.com?subject=Design%20portfolio">VIEW MY DESIGNS</a></div><div className="poster-grid"><article><b>STAY<br/>CONNECTED</b><small>Reliable internet for every moment</small></article><article><b>BETTER<br/>CONNECTIONS</b><small>Find your perfect internet plan</small></article><article><b>WORK. STUDY.<br/>STREAM.</b><small>Fast internet, wherever life happens</small></article><article><b>HELLO<br/>DECEMBER</b><small>Seasonal offers made for you</small></article></div></section>
+    <section className="tools-frame"><h2>TOOLS</h2><div>{tools.map((t,i)=><span key={t} className={`tool tool-${i%6}`}>{t}</span>)}</div></section>
+    <section className="cert-frame"><h2>CERTIFICATES</h2><div className="cert-grid"><article><span>alx <i>Virtual Assistant</i></span><h3>CERTIFICATE OF ACHIEVEMENT</h3><p>Proudly presented to</p><b>Anthonia Akouete</b><small>For successfully completing a 10-week programme in Virtual Assistance Skills in the Digital Age</small></article><article><span>alx <i>Professional Foundations</i></span><h3>CERTIFICATE OF COMPLETION</h3><p>This is awarded to</p><b>Anthonia Akouete</b><small>For completing Professional Development Skills for the Digital Age</small></article></div></section>
+    <section className="testimonial-frame"><h2>TESTIMONIALS</h2><div className="quotes"><blockquote>“Working with Anthonia was a pleasure. She consistently demonstrated professionalism, patience, and a genuine commitment to delivering excellent customer service. She was dependable, proactive, and always willing to go the extra mile.”<cite>ESTHER, CEO · ESBETONIA VENTURES</cite></blockquote><blockquote>“Anthonia demonstrated professionalism, reliability, and excellent organizational skills. She provided valuable administrative support and coordinated travel, conferences, and meetings with attention to detail.”<cite>SALIFOU, DIRECTOR · RAAF ECOWAS</cite></blockquote><blockquote>“A highly dedicated, proactive, and resourceful professional who consistently goes above and beyond to ensure smooth business operations. Her reliability and commitment to excellence make her an invaluable asset.”<cite>CEO · AFRIETA INTERNET</cite></blockquote></div></section>
+    <section className="contact-frame" id="contact"><div><span className="project-index">LET’S WORK TOGETHER</span><h2>CONTACT ME</h2><p><b>Tel:</b> <a href="tel:+2349124268384">+234 912 426 8384</a></p><p><b>Email:</b> <a href="mailto:akwetekayi@gmail.com">akwetekayi@gmail.com</a></p><p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/akouete-anthonia/">Connect with Anthonia ↗</a></p></div><div className="contact-portrait"><img src="/hero-anthonia.png" alt="Portrait of Anthonia Akouete"/></div></section>
+    <footer className="site-end"><a href="#top">AA</a><span>ANTHONIA AKOUETE · OPERATIONS SPECIALIST</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </main>;
 }
