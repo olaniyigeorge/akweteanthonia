@@ -1,53 +1,66 @@
-const expertise: [string, string[]][] = [
-  [
-    "Operations & Coordination",
-    [
+interface ExpertiseCategory {
+  title: string;
+  accent: "rust" | "dark";
+  items: string[];
+}
+
+const expertise: ExpertiseCategory[] = [
+  {
+    title: "Operations &\nCoordination",
+    accent: "rust",
+    items: [
       "Workflow Management",
       "Task & Project Coordination",
       "Vendor & Team Liaison",
       "Process Improvement",
     ],
-  ],
-  [
-    "Customer Experience",
-    [
+  },
+  {
+    title: "Customer Experience",
+    accent: "dark",
+    items: [
       "Multichannel Support",
       "Complaint Resolution",
       "Customer Retention",
       "Escalation Management",
     ],
-  ],
-  [
-    "Executive & Admin Support",
-    [
+  },
+  {
+    title: "Executive & Admin\nSupport",
+    accent: "dark",
+    items: [
       "Calendar & Scheduling",
       "Documentation & Reporting",
       "Meeting Coordination",
       "Team Onboarding",
     ],
-  ],
-  [
-    "Systems & Automation",
-    [
+  },
+  {
+    title: "Systems &\nAutomation",
+    accent: "rust",
+    items: [
       "CRM Administration",
       "Trello & Task Systems",
       "Workflow Automation",
       "SOP Development",
     ],
-  ],
+  },
 ];
 
 export function CoreExpertiseSection() {
   return (
-    <section className="expertise-frame">
+    <section className="expertise-frame" id="expertise">
       <div className="section-inner">
         <h2>CORE EXPERTISE</h2>
         <div className="expertise-grid">
-          {expertise.map(([title, items]) => (
-            <article key={title}>
-              <h3>{title}</h3>
+          {expertise.map((category) => (
+            <article
+              key={category.title}
+              className={`expertise-card expertise-card-${category.accent}`}
+            >
+              <h3>{category.title}</h3>
               <ul>
-                {items.map((item) => (
+                {category.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
