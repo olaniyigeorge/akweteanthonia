@@ -1,14 +1,29 @@
 export function ServicesRatesSection() {
   return (
     <section className="rates-frame" id="rates">
-      <div className="rates-inner">
-        <img
-          className="rates-card"
-          src="/services-rates.jpg"
-          alt="Services and Rates — Part-Time Customer Support Services at $12 per hour, remote, flexible hours, ongoing or project-based"
-          width={952}
-          height={998}
-        />
+      <div className="section-inner">
+        <div className="rates-banner">
+          <div className="rates-copy">
+            <h2>
+              SERVICES AND
+              <br />
+              RATES
+            </h2>
+            <p className="rates-subtitle">
+              Part-Time Customer Support Services
+            </p>
+            <div className="rates-pills">
+              <span>REMOTE</span>
+              <span>FLEXIBLE HOURS</span>
+              <span>ONGOING OR PROJECT-BASED</span>
+            </div>
+          </div>
+
+          <div className="rates-price">
+            <strong>$12</strong>
+            <span>PER HOUR</span>
+          </div>
+        </div>
       </div>
     </section>
   );

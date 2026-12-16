@@ -1,25 +1,34 @@
 export function TestimonialsSection() {
   return (
-    <section className="testimonial-frame">
-      <div className="testimonial-inner">
+    <section className="testimonial-frame" id="testimonials">
+      <div className="section-inner">
         <h2>TESTIMONIALS</h2>
-        <div className="quotes">
+
+        <blockquote className="testimonial-featured">
+          <span className="quote-mark" aria-hidden="true">
+            &ldquo;
+          </span>
+          <p>
+            Working with Anthonia was a pleasure. She consistently demonstrated
+            professionalism, patience, and a genuine commitment to delivering
+            excellent customer service. Her ability to handle customer
+            enquiries, resolve challenging situations, and communicate
+            effectively made her a valuable team member.
+          </p>
+          <p>
+            She was dependable, proactive, and always willing to go the extra
+            mile to ensure customer satisfaction. Her positive attitude,
+            attention to detail, and strong problem-solving skills left a
+            lasting impact on customers and colleagues alike.
+          </p>
+          <cite>ESTHER, CEO ESBETONIA VENTURES</cite>
+        </blockquote>
+
+        <div className="testimonial-grid">
           <blockquote>
-            <p>
-              Working with Anthonia was a pleasure. She consistently
-              demonstrated professionalism, patience, and a genuine commitment
-              to delivering excellent customer service. Her ability to handle
-              customer enquiries, resolve challenging situations, and
-              communicate effectively made her a valuable team member.
-              <br />
-              She was dependable, proactive, and always willing to go the extra
-              mile to ensure customer satisfaction. Her positive attitude,
-              attention to detail, and strong problem-solving skills left a
-              lasting impact on customers and colleagues alike.
-            </p>
-            <cite>ESTHER, CEO ESBETONIA VENTURES</cite>
-          </blockquote>
-          <blockquote>
+            <span className="quote-mark" aria-hidden="true">
+              &ldquo;
+            </span>
             <p>
               Anthonia demonstrated professionalism, reliability, and excellent
               organizational skills throughout her time at RAAF. She provided
@@ -31,7 +40,11 @@ export function TestimonialsSection() {
             </p>
             <cite>SALIFOU, DIRECTOR RAAF ECOWAS</cite>
           </blockquote>
+
           <blockquote>
+            <span className="quote-mark" aria-hidden="true">
+              &ldquo;
+            </span>
             <p>
               <strong>Anthonia</strong> is a highly dedicated, proactive, and
               resourceful professional who consistently goes above and beyond to
