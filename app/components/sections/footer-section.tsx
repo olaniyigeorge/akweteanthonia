@@ -2,12 +2,12 @@ export function FooterSection() {
   return (
     <footer className="site-end">
       <div className="site-end-inner">
-        <a className="footer-logo" href="#top">
+        <a className="footer-logo" href="#top" aria-label="Back to top">
           <img
-            src="/logo.png"
-            alt="Anthonia Akouete — Operations Specialist"
-            width={1042}
-            height={491}
+            src="/logo-mark-white.png"
+            alt="Anthonia Akouete logo mark"
+            width={773}
+            height={538}
           />
         </a>
         <span>OPERATIONS · ADMINISTRATION · CUSTOMER EXPERIENCE</span>
