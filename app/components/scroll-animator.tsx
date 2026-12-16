@@ -8,20 +8,20 @@ export function ScrollAnimator() {
       return;
     }
 
-    const sections = Array.from(
+    const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main > section:not(.hero-frame), main > footer.site-end"
+        "main > section:not(.hero-frame), main > footer.site-end, [data-reveal='card']"
       )
     );
 
-    if (sections.length === 0) {
+    if (targets.length === 0) {
       return;
     }
 
     const viewportH = window.innerHeight || 800;
     const toObserve: HTMLElement[] = [];
 
-    for (const el of sections) {
+    for (const el of targets) {
       const rect = el.getBoundingClientRect();
       if (rect.top < viewportH * 0.92) {
         el.dataset.inView = "true";
@@ -48,7 +48,7 @@ export function ScrollAnimator() {
       },
       {
         threshold: 0.06,
-        rootMargin: "0px 0px -48px 0px",
+        rootMargin: "0px 0px -40px 0px",
       }
     );
 
